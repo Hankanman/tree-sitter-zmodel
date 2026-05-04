@@ -1,0 +1,109 @@
+==================
+Empty model
+==================
+
+model User {}
+
+---
+
+(program
+  (model_declaration
+    (identifier)
+    (statement_block)))
+
+==================
+Model with field
+==================
+
+model User {
+  id Int @id
+}
+
+---
+
+(program
+  (model_declaration
+    (identifier)
+    (statement_block
+      (column_declaration
+        (identifier)
+        (column_type (identifier))
+        (attribute (identifier))))))
+
+==================
+Import statement
+==================
+
+import "./auth.zmodel"
+
+model X {}
+
+---
+
+(program
+  (import_statement (string))
+  (model_declaration
+    (identifier)
+    (statement_block)))
+
+==================
+Plugin block
+==================
+
+plugin trpc {
+  provider = "@zenstackhq/trpc"
+}
+
+---
+
+(program
+  (plugin_declaration
+    (identifier)
+    (statement_block
+      (assignment_expression
+        (variable)
+        (string)))))
+
+==================
+Abstract model with extends and with
+==================
+
+abstract model Base {}
+
+model User extends Base with Auditable, SoftDelete {}
+
+---
+
+(program
+  (model_declaration
+    (abstract_modifier)
+    (identifier)
+    (statement_block))
+  (model_declaration
+    (identifier)
+    (extends_clause (identifier))
+    (with_clause (identifier) (identifier))
+    (statement_block)))
+
+==================
+Access policy
+==================
+
+model Post {
+  @@allow('read', auth() != null)
+}
+
+---
+
+(program
+  (model_declaration
+    (identifier)
+    (statement_block
+      (block_attribute_declaration
+        (call_expression
+          (identifier)
+          (arguments
+            (string)
+            (binary_expression
+              (call_expression (identifier) (arguments))
+              (null))))))))
